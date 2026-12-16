@@ -20,7 +20,8 @@ and attackers get banned automatically.
 Copy them to the server with `scp -r scripts myvps:~/` (do it BEFORE turning on 2FA).
 
 **Tested** on a fresh Ubuntu 26.04 (OpenSSH 10.2) on 2026-12-16: every script, including each auto-undo and the
-key + code login, 37 checks passed. Repeat the test on a throwaway machine with `tests/run-tests.sh`.
+key + code login, 37 checks passed. Repeat the test on a throwaway VM with `tests/run-tests.sh` (not in WSL: there all distros share one
+firewall, so the ufw step blocks every other distro too).
 
 ---------------------------------------------------------------------
 ## Placeholders: replace these everywhere

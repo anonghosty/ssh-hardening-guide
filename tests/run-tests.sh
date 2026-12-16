@@ -1,7 +1,8 @@
 #!/bin/bash
 # SPDX-License-Identifier: MIT
-# Tests every script of the guide on a THROWAWAY Ubuntu machine (VM, container or WSL distro), as root. NEVER on a real server:
-# it changes SSH, PAM, ufw and fail2ban, and waits for the auto-undo timers (~20 minutes).
+# Tests every script of the guide on a THROWAWAY Ubuntu VM, as root. NEVER on a real server, and NOT in WSL or a container
+# that shares its network with other systems: the ufw step (default deny incoming) then blocks ALL of them. It also
+# changes SSH, PAM, ufw and fail2ban, and waits for the auto-undo timers (~20 minutes).
 # Needs: openssh-server ufw fail2ban libpam-google-authenticator oathtool sshpass; a user "guideuser" with /root/testkey.pub
 # in its authorized_keys; sshd on port 2222. The phone code is computed with oathtool from the test secret.
 # Usage:  sudo bash tests/run-tests.sh
