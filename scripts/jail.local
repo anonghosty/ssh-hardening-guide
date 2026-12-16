@@ -1,0 +1,22 @@
+# /etc/fail2ban/jail.local
+# Install:  sudo apt install -y fail2ban && sudo cp jail.local /etc/fail2ban/jail.local
+#           sudo systemctl enable --now fail2ban && sudo fail2ban-client status sshd
+# WARNING: 3 failed logins (including your own tests!) within 10 minutes = 1-hour ban.
+
+[DEFAULT]
+bantime = 1h
+# repeat offenders get longer bans, up to 4 weeks
+bantime.increment = true
+bantime.maxtime = 4w
+findtime = 10m
+maxretry = 3
+banaction = ufw
+# Optional: never ban your own IP (only if it's static):
+# ignoreip = 127.0.0.1/8 ::1 YOUR.HOME.IP
+
+[sshd]
+enabled = true
+backend = systemd
+mode = aggressive
+# Default filter already reads all ssh.service log lines (incl. sshd-session on OpenSSH 9.8+).
+# Check it sees failures with:  sudo fail2ban-regex systemd-journal 'sshd[mode=aggressive]'
